@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="中学校数学と高校数学のつながりを学ぶ復習アプリ"
+  >
+
+  <title>Math Bridge</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="app" class="app">
+
+    <!-- 共通ヘッダー -->
+    <header class="app-header">
+      <button
+        id="logoHome"
+        class="logo-button"
+        type="button"
+        aria-label="ホームへ戻る"
+      >
+        <span class="logo-main">
+          Math <span>Bridge</span>
+        </span>
+
+        <span class="logo-sub">
+          中学数学から高校数学へ
+        </span>
+      </button>
+
+      <div class="header-mark" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- 画面表示領域 -->
+    <main class="screen-area">
+
+      <!-- ホーム画面 -->
+      <section
+        id="homeScreen"
+        class="screen active"
+        aria-labelledby="homeTitle"
+      >
+        <div class="home-layout">
+
+          <div class="home-introduction">
+            <p class="eyebrow">WELCOME TO MATH BRIDGE</p>
+
+            <h1 id="homeTitle">
+              高校数学につながる<br>
+              <span>中学校数学を復習しよう</span>
+            </h1>
+
+            <p class="home-description">
+              学習したい高校数学の単元を選んでください。
+              必要な中学校数学を、つながり・解説・問題の順に確認できます。
+            </p>
+          </div>
+
+          <div class="subject-grid">
+            <!-- 二次関数 -->
+            <button
+              class="subject-card quadratic-card"
+              type="button"
+              data-subject="quadratic"
+            >
+              <span class="subject-number">01</span>
+
+              <span class="subject-icon" aria-hidden="true">
+                <svg viewBox="0 0 160 100">
+                  <line x1="18" y1="82" x2="145" y2="82"></line>
+                  <line x1="80" y1="10" x2="80" y2="92"></line>
+                  <path d="M30 20 Q80 118 130 20"></path>
+                </svg>
+              </span>
+
+              <span class="subject-name">二次関数</span>
+              <span class="subject-description">
+                放物線や最大・最小を学ぶための復習
+              </span>
+
+              <span class="subject-start">
+                学習する
+                <span aria-hidden="true">→</span>
+              </span>
+            </button>
+
+            <!-- 図形と計量 -->
+            <button
+              class="subject-card geometry-card"
+              type="button"
+              data-subject="geometry"
+            >
+              <span class="subject-number">02</span>
+
+              <span class="subject-icon" aria-hidden="true">
+                <svg viewBox="0 0 160 100">
+                  <polygon points="28,82 126,82 94,18"></polygon>
+                  <path d="M41 82 A18 18 0 0 1 50 66"></path>
+                  <circle cx="94" cy="18" r="3"></circle>
+                </svg>
+              </span>
+
+              <span class="subject-name">図形と計量</span>
+              <span class="subject-description">
+                三角比や図形の計量につながる復習
+              </span>
+
+              <span class="subject-start preparing">
+                準備中
+              </span>
+            </button>
+
+            <!-- 数と式 -->
+            <button
+              class="subject-card expression-card"
+              type="button"
+              data-subject="numbers"
+            >
+              <span class="subject-number">03</span>
+
+              <span class="subject-icon formula-icon" aria-hidden="true">
+                x² − 5x + 6
+              </span>
+
+              <span class="subject-name">数と式</span>
+              <span class="subject-description">
+                式の計算や集合・命題につながる復習
+              </span>
+
+              <span class="subject-start preparing">
+                準備中
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二次関数に必要な6単元 -->
+      <section
+        id="unitScreen"
+        class="screen"
+        aria-labelledby="unitScreenTitle"
+      >
+        <div class="screen-heading">
+          <button
+            id="backHomeBtn"
+            class="back-button"
+            type="button"
+          >
+            <span aria-hidden="true">←</span>
+            ホーム
+          </button>
+
+          <div>
+            <p class="heading-label">QUADRATIC FUNCTION</p>
+            <h2 id="unitScreenTitle">
+              二次関数に必要な中学校数学
+            </h2>
+          </div>
+
+          <span class="heading-count">6 UNITS</span>
+        </div>
+
+        <div id="unitList" class="unit-grid">
+          <!-- JavaScriptで生成 -->
+        </div>
+      </section>
+
+      <!-- つながり・解説・問題 共通画面 -->
+      <section
+        id="studyScreen"
+        class="screen"
+        aria-live="polite"
+      >
+        <div class="study-header">
+          <button
+            id="backUnitsBtn"
+            class="back-button"
+            type="button"
+          >
+            <span aria-hidden="true">←</span>
+            6単元
+          </button>
+
+          <div class="study-title-area">
+            <span id="studyModeLabel" class="study-mode-label">
+              解説
+            </span>
+
+            <h2 id="studyTitle">
+              単元タイトル
+            </h2>
+          </div>
+
+          <button
+            id="studyHomeBtn"
+            class="home-icon-button"
+            type="button"
+            aria-label="ホームへ戻る"
+          >
+            <span aria-hidden="true">⌂</span>
+          </button>
+        </div>
+
+        <div id="studyContent" class="study-content">
+          <!-- JavaScriptで生成 -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 共通フッター -->
+    <footer class="app-footer">
+      <span>Math Bridge</span>
+      <span>中学数学から高校数学へ</span>
+    </footer>
+
+    <!-- 準備中モーダル -->
+    <div
+      id="preparingModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-panel">
+        <span class="modal-icon" aria-hidden="true">🚧</span>
+
+        <p class="modal-label">COMING SOON</p>
+
+        <h2 id="modalTitle">この単元は準備中です</h2>
+
+        <p id="modalText">
+          現在、学習内容を作成しています。
+        </p>
+
+        <button
+          id="closeModalBtn"
+          class="primary-button"
+          type="button"
+        >
+          ホームへ戻る
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
