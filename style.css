@@ -2301,3 +2301,332 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==============================
+   解説の左側パネル（強調・手順・例題・間違い）
+============================== */
+
+.lesson-panel {
+  overflow-y: auto;
+}
+
+.lesson-explanation .keyword {
+  color: var(--blue-dark);
+  font-weight: 900;
+  background: linear-gradient(
+    transparent 62%,
+    rgba(245, 166, 35, 0.3) 62%
+  );
+}
+
+.lesson-tabs {
+  margin-top: 12px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.lesson-tab {
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 4px;
+
+  color: var(--muted);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  font-size: clamp(0.66rem, 0.9vw, 0.76rem);
+  font-weight: 900;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.lesson-tab:hover {
+  transform: translateY(-2px);
+}
+
+.lesson-tab.steps-tab.active {
+  color: var(--blue-dark);
+  background: var(--blue-soft);
+  border-color: rgba(24, 166, 223, 0.38);
+}
+
+.lesson-tab.example-tab.active {
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+  border-color: rgba(0, 140, 132, 0.35);
+}
+
+.lesson-tab.mistake-tab.active {
+  color: #a82f3c;
+  background: var(--red-soft);
+  border-color: rgba(216, 74, 88, 0.35);
+}
+
+.lesson-tab-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 8px;
+  padding: 12px 14px;
+  overflow-y: auto;
+
+  background: #f7fafc;
+  border-radius: 12px;
+}
+
+.tab-animate {
+  animation: visualPop 0.3s ease;
+}
+
+.tab-steps {
+  margin: 0;
+  padding: 0;
+
+  display: grid;
+  gap: 8px;
+
+  list-style: none;
+  counter-reset: lesson-step;
+}
+
+.tab-steps li {
+  position: relative;
+  min-height: 24px;
+  padding-left: 33px;
+
+  display: flex;
+  align-items: center;
+
+  color: var(--text);
+  font-size: clamp(0.72rem, 1vw, 0.86rem);
+  font-weight: 800;
+  line-height: 1.45;
+
+  counter-increment: lesson-step;
+}
+
+.tab-steps li::before {
+  content: counter(lesson-step);
+
+  position: absolute;
+  left: 0;
+  top: 50%;
+
+  width: 23px;
+  height: 23px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--white);
+  background: var(--blue);
+  border-radius: 50%;
+
+  font-size: 0.72rem;
+  font-weight: 900;
+
+  transform: translateY(-50%);
+}
+
+.example-problem {
+  margin: 0 0 9px;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+  font-weight: 800;
+}
+
+.example-problem span {
+  padding: 2px 8px;
+
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+  border-radius: 6px;
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.example-lines {
+  padding-left: 12px;
+
+  display: grid;
+  gap: 4px;
+
+  color: var(--teal-dark);
+  border-left: 3px solid var(--teal);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.82rem, 1.25vw, 1rem);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.example-lines span:last-child {
+  color: var(--blue-dark);
+  font-weight: 900;
+}
+
+.mistake-row {
+  padding: 7px 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  border-radius: 10px;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.8rem, 1.2vw, 0.98rem);
+  font-weight: 800;
+}
+
+.mistake-row + .mistake-row {
+  margin-top: 6px;
+}
+
+.mistake-row.wrong {
+  color: #a82f3c;
+  background: var(--red-soft);
+}
+
+.mistake-row.right {
+  color: #176942;
+  background: var(--green-soft);
+}
+
+.mistake-text {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.mistake-mark {
+  flex: 0 0 auto;
+
+  width: 22px;
+  height: 22px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--white);
+  border-radius: 50%;
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.wrong .mistake-mark {
+  background: var(--red);
+}
+
+.right .mistake-mark {
+  background: var(--green);
+}
+
+.mistake-note {
+  margin: 8px 0 0;
+
+  color: var(--muted);
+  font-size: clamp(0.68rem, 0.95vw, 0.8rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .lesson-main {
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .lesson-tabs {
+    margin-top: 6px;
+    gap: 4px;
+  }
+
+  .lesson-tab {
+    min-height: 28px;
+    padding: 3px 2px;
+    border-radius: 8px;
+    font-size: clamp(0.5rem, 2.2vw, 0.62rem);
+  }
+
+  .lesson-tab-panel {
+    margin-top: 5px;
+    padding: 7px 9px;
+    border-radius: 9px;
+  }
+
+  .tab-steps {
+    gap: 4px;
+  }
+
+  .tab-steps li {
+    min-height: 18px;
+    padding-left: 24px;
+    font-size: clamp(0.56rem, 2.4vw, 0.7rem);
+  }
+
+  .tab-steps li::before {
+    width: 17px;
+    height: 17px;
+    font-size: 0.56rem;
+  }
+
+  .example-problem {
+    margin-bottom: 5px;
+    font-size: clamp(0.72rem, 3.2vw, 0.9rem);
+  }
+
+  .example-problem span {
+    font-size: 0.54rem;
+  }
+
+  .example-lines {
+    gap: 2px;
+    font-size: clamp(0.66rem, 2.9vw, 0.82rem);
+  }
+
+  .mistake-row {
+    padding: 5px 7px;
+    gap: 6px;
+    font-size: clamp(0.64rem, 2.8vw, 0.8rem);
+  }
+
+  .mistake-mark {
+    width: 18px;
+    height: 18px;
+    font-size: 0.62rem;
+  }
+
+  .mistake-note {
+    margin-top: 5px;
+    font-size: clamp(0.54rem, 2.3vw, 0.66rem);
+  }
+}

@@ -455,6 +455,402 @@ const units = [
 
 
 /* ========================================
+   解説の詳しい内容（左側パネル）
+   keywords：説明文の中で強調する言葉
+   steps   ：解き方の手順（①②③）
+   example ：途中式つきの例題
+   mistake ：よくある間違い
+======================================== */
+
+const lessonDetails = {
+  expansion: [
+    {
+      keywords: ["同類項", "係数"],
+      steps: [
+        "文字の部分が同じ項を探す",
+        "係数（前の数）だけを足し引きする",
+        "文字はそのまま後ろにつける"
+      ],
+      example: {
+        problem: "4x − 2 + 3x + 5",
+        lines: [
+          "= 4x + 3x − 2 + 5",
+          "= (4 + 3)x + (−2 + 5)",
+          "= 7x + 3"
+        ]
+      },
+      mistake: {
+        wrong: "3x + 2x = 5x²",
+        right: "3x + 2x = 5x",
+        note: "足すのは係数だけ。文字の次数は変わりません。"
+      }
+    },
+    {
+      keywords: ["すべての項", "片方だけ"],
+      steps: [
+        "かっこの外の数を確認する",
+        "かっこの中の1つ目の項にかける",
+        "2つ目の項にもかけて、符号に注意して並べる"
+      ],
+      example: {
+        problem: "−2(x − 3)",
+        lines: [
+          "= (−2)×x + (−2)×(−3)",
+          "= −2x + 6"
+        ]
+      },
+      mistake: {
+        wrong: "3(x + 2) = 3x + 2",
+        right: "3(x + 2) = 3x + 6",
+        note: "2にも3をかけるのを忘れないようにします。"
+      }
+    },
+    {
+      keywords: ["乗法公式", "正方形の面積"],
+      steps: [
+        "(a + b)² の a と b を見つける",
+        "a²、2ab、b² をそれぞれ計算する",
+        "3つを＋でつなぐ"
+      ],
+      example: {
+        problem: "(x + 5)²",
+        lines: [
+          "= x² + 2×x×5 + 5²",
+          "= x² + 10x + 25"
+        ]
+      },
+      mistake: {
+        wrong: "(x + 3)² = x² + 9",
+        right: "(x + 3)² = x² + 6x + 9",
+        note: "真ん中の 2ab を忘れないようにします。"
+      }
+    }
+  ],
+
+  factorization: [
+    {
+      keywords: ["共通因数"],
+      steps: [
+        "各項の数と文字を分解する",
+        "すべての項に共通するものを見つける",
+        "共通因数をかっこの外に出し、残りをかっこの中に書く"
+      ],
+      example: {
+        problem: "4x² + 8x",
+        lines: [
+          "= 4x × x + 4x × 2",
+          "= 4x(x + 2)"
+        ]
+      },
+      mistake: {
+        wrong: "3x² − 6x = 3(x² − 2x)",
+        right: "3x² − 6x = 3x(x − 2)",
+        note: "xも共通なので、くくり残しに注意します。"
+      }
+    },
+    {
+      keywords: ["足して中央の数", "かけて最後の数"],
+      steps: [
+        "かけて最後の数になる組を書き出す",
+        "その中から、足して中央の数になる組を選ぶ",
+        "(x＋□)(x＋□) の形に書く"
+      ],
+      example: {
+        problem: "x² + 7x + 12",
+        lines: [
+          "積が12：1と12、2と6、3と4",
+          "和が7になるのは 3と4",
+          "= (x + 3)(x + 4)"
+        ]
+      },
+      mistake: {
+        wrong: "x² − 5x + 6 = (x + 2)(x + 3)",
+        right: "x² − 5x + 6 = (x − 2)(x − 3)",
+        note: "中央が −5 なので、2つの数は両方とも負になります。"
+      }
+    },
+    {
+      keywords: ["平方の差", "和と差の積"],
+      steps: [
+        "□² − △² の形か確かめる",
+        "□ と △ を見つける",
+        "(□ + △)(□ − △) と書く"
+      ],
+      example: {
+        problem: "x² − 25",
+        lines: [
+          "= x² − 5²",
+          "= (x + 5)(x − 5)"
+        ]
+      },
+      mistake: {
+        wrong: "x² − 9 = (x − 3)²",
+        right: "x² − 9 = (x + 3)(x − 3)",
+        note: "(x − 3)² を展開すると x² − 6x + 9 になります。"
+      }
+    }
+  ],
+
+  "square-root": [
+    {
+      keywords: ["平方根", "正と負の2つ"],
+      steps: [
+        "2乗してその数になる数を考える",
+        "正の数を見つける",
+        "負の数も忘れずに ± をつける"
+      ],
+      example: {
+        problem: "36の平方根",
+        lines: [
+          "6² = 36、(−6)² = 36",
+          "36の平方根は ±6"
+        ]
+      },
+      mistake: {
+        wrong: "9の平方根は 3",
+        right: "9の平方根は ±3",
+        note: "「9の平方根」は ±3、「√9」は 3 です。"
+      }
+    },
+    {
+      keywords: ["平方数", "根号の外"],
+      steps: [
+        "根号の中の数を、かけ算に分ける",
+        "4、9、16、25 などの平方数を見つける",
+        "平方数の平方根を根号の外に出す"
+      ],
+      example: {
+        problem: "√50",
+        lines: [
+          "= √(25 × 2)",
+          "= √25 × √2",
+          "= 5√2"
+        ]
+      },
+      mistake: {
+        wrong: "√12 = 4√3",
+        right: "√12 = 2√3",
+        note: "外に出るのは 4 ではなく √4 = 2 です。"
+      }
+    },
+    {
+      keywords: ["根号の中の数が大きいほど", "数直線"],
+      steps: [
+        "すべての数を √ の形にそろえる",
+        "根号の中の数を比べる",
+        "大きい順・小さい順に並べる"
+      ],
+      example: {
+        problem: "3 と √10 の大小",
+        lines: [
+          "3 = √9",
+          "9 < 10 なので √9 < √10",
+          "3 < √10"
+        ]
+      },
+      mistake: {
+        wrong: "√5 > 3",
+        right: "√5 < 3",
+        note: "3 = √9 なので、√5 の方が小さくなります。"
+      }
+    }
+  ],
+
+  "quadratic-equation": [
+    {
+      keywords: ["ax²＋bx＋c＝0", "二次方程式"],
+      steps: [
+        "すべての項を左辺に移項する",
+        "同類項をまとめて整理する",
+        "最も高い次数が2なら二次方程式"
+      ],
+      example: {
+        problem: "x² = 3x + 4",
+        lines: [
+          "x² − 3x − 4 = 0",
+          "最高次数が2なので二次方程式"
+        ]
+      },
+      mistake: {
+        wrong: "x(x + 1) = x² は二次方程式",
+        right: "整理すると x = 0 で一次方程式",
+        note: "x² が消えることがあるので、整理してから次数を確かめます。"
+      }
+    },
+    {
+      keywords: ["x²＝数", "±"],
+      steps: [
+        "x² = 数 の形に変形する",
+        "右辺の平方根を考える",
+        "± をつけて2つの解を書く"
+      ],
+      example: {
+        problem: "2x² = 18",
+        lines: [
+          "x² = 9",
+          "x = ±3"
+        ]
+      },
+      mistake: {
+        wrong: "x² = 16 → x = 4",
+        right: "x² = 16 → x = ±4",
+        note: "(−4)² も16になります。"
+      }
+    },
+    {
+      keywords: ["積が0", "それぞれのかっこを0"],
+      steps: [
+        "右辺を0にする",
+        "左辺を因数分解する",
+        "それぞれのかっこを0として解く"
+      ],
+      example: {
+        problem: "x² + x − 6 = 0",
+        lines: [
+          "(x + 3)(x − 2) = 0",
+          "x + 3 = 0 または x − 2 = 0",
+          "x = −3, 2"
+        ]
+      },
+      mistake: {
+        wrong: "(x − 2)(x + 3) = 0 → x = −2, 3",
+        right: "(x − 2)(x + 3) = 0 → x = 2, −3",
+        note: "かっこの中の符号と、解の符号は逆になります。"
+      }
+    }
+  ],
+
+  coordinates: [
+    {
+      keywords: ["x座標", "y座標", "順番"],
+      steps: [
+        "原点からスタートする",
+        "x座標の分だけ左右に動く",
+        "y座標の分だけ上下に動く"
+      ],
+      example: {
+        problem: "点B(−3, 1)",
+        lines: [
+          "x = −3 → 左へ3",
+          "y = 1 → 上へ1"
+        ]
+      },
+      mistake: {
+        wrong: "A(2, 5)：上へ2、右へ5",
+        right: "A(2, 5)：右へ2、上へ5",
+        note: "横（x）が先、縦（y）が後です。"
+      }
+    },
+    {
+      keywords: ["象限", "正負"],
+      steps: [
+        "x座標の正負を見る",
+        "y座標の正負を見る",
+        "組み合わせで象限を決める"
+      ],
+      example: {
+        problem: "点(3, −4)",
+        lines: [
+          "x：正、y：負",
+          "(＋, −) なので第4象限"
+        ]
+      },
+      mistake: {
+        wrong: "点(0, 3)は第1象限",
+        right: "点(0, 3)は y軸上の点",
+        note: "軸の上にある点は、どの象限にも入りません。"
+      }
+    },
+    {
+      keywords: ["xが変化したとき", "全体の形"],
+      steps: [
+        "xを1ずつ増やす",
+        "そのときのyの増減を読む",
+        "右上がりか右下がりかを判断する"
+      ],
+      example: {
+        problem: "y = −x",
+        lines: [
+          "x = 0 → y = 0",
+          "x = 1 → y = −1",
+          "xが増えるとyが減る → 右下がり"
+        ]
+      },
+      mistake: {
+        wrong: "y = −2x は右上がり",
+        right: "y = −2x は右下がり",
+        note: "xの係数が負なら右下がりになります。"
+      }
+    }
+  ],
+
+  "quadratic-middle": [
+    {
+      keywords: ["放物線", "原点", "左右対称"],
+      steps: [
+        "xにいくつかの値を代入する",
+        "表をつくってyを求める",
+        "点をとって、なめらかな曲線で結ぶ"
+      ],
+      example: {
+        problem: "y = x² の表",
+        lines: [
+          "x：−2, −1, 0, 1, 2",
+          "y：4, 1, 0, 1, 4",
+          "y軸について左右対称になる"
+        ]
+      },
+      mistake: {
+        wrong: "点と点を直線で結ぶ",
+        right: "点をなめらかな曲線で結ぶ",
+        note: "放物線は折れ線ではありません。"
+      }
+    },
+    {
+      keywords: ["上向き", "下向き", "aの符号"],
+      steps: [
+        "式からaの値を読む",
+        "aの符号を確かめる",
+        "正なら上向き、負なら下向き"
+      ],
+      example: {
+        problem: "y = −2x²",
+        lines: [
+          "a = −2",
+          "a < 0 なので下向き"
+        ]
+      },
+      mistake: {
+        wrong: "y = −x² は上向き",
+        right: "y = −x² は下向き",
+        note: "y = −x² は a = −1 と考えます。"
+      }
+    },
+    {
+      keywords: ["細く", "広く"],
+      steps: [
+        "それぞれの式のaを読む",
+        "符号をとった |a| を比べる",
+        "|a| が大きいほど細い"
+      ],
+      example: {
+        problem: "y = 3x² と y = −4x²",
+        lines: [
+          "|3| = 3、|−4| = 4",
+          "y = −4x² の方が細い"
+        ]
+      },
+      mistake: {
+        wrong: "y = −5x² は y = x² より広い",
+        right: "y = −5x² の方が細い",
+        note: "広さは符号ではなく |a| で決まります。"
+      }
+    }
+  ]
+};
+
+
+/* ========================================
    アプリの状態
 ======================================== */
 
@@ -465,6 +861,7 @@ const appState = {
 
   lessonPage: 0,
   demoStep: 0,
+  lessonTab: "steps",
 
   questionIndex: 0,
   selectedChoice: null,
@@ -748,6 +1145,7 @@ function renderLesson() {
   const page = unit.lessons[appState.lessonPage];
   const pageNumber = appState.lessonPage + 1;
   const pageTotal = unit.lessons.length;
+  const detail = getLessonDetail(unit.id, appState.lessonPage);
 
   appState.mode = "lesson";
 
@@ -779,16 +1177,17 @@ function renderLesson() {
           </h3>
 
           <p class="lesson-explanation">
-            ${page.explanation}
+            ${highlightKeywords(page.explanation, detail ? detail.keywords : [])}
           </p>
 
           <div class="formula-box">
             ${page.formula}
           </div>
 
+          ${detail ? createLessonTabs(detail) : `
           <div class="step-box">
             ポイント：${page.step}
-          </div>
+          </div>`}
         </section>
 
         <section class="visual-panel">
@@ -901,6 +1300,140 @@ function moveVisual() {
   );
 
   visual.classList.add("demo-animate");
+}
+
+
+/* ========================================
+   解説の左側パネル（強調・手順・例題・間違い）
+======================================== */
+
+const lessonTabs = [
+  { id: "steps", label: "手順" },
+  { id: "example", label: "例題" },
+  { id: "mistake", label: "よくある間違い" }
+];
+
+
+function getLessonDetail(unitId, pageIndex) {
+  const details = lessonDetails[unitId] || [];
+  return details[pageIndex] || null;
+}
+
+
+function highlightKeywords(text, keywords = []) {
+  return keywords.reduce((result, keyword) => {
+    return result.replace(
+      keyword,
+      `<strong class="keyword">${keyword}</strong>`
+    );
+  }, text);
+}
+
+
+function createLessonTabs(detail) {
+  if (!detail) {
+    return "";
+  }
+
+  return `
+    <div class="lesson-tabs" role="tablist" aria-label="解説の内容">
+      ${lessonTabs.map((tab) => {
+        const isActive = tab.id === appState.lessonTab;
+
+        return `
+          <button
+            class="lesson-tab ${tab.id}-tab ${isActive ? "active" : ""}"
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            data-action="lesson-tab"
+            data-tab="${tab.id}"
+          >
+            ${tab.label}
+          </button>
+        `;
+      }).join("")}
+    </div>
+
+    <div id="lessonTabPanel" class="lesson-tab-panel" role="tabpanel">
+      ${createLessonTabContent(detail, appState.lessonTab)}
+    </div>
+  `;
+}
+
+
+function createLessonTabContent(detail, tabId) {
+  if (tabId === "example") {
+    return `
+      <p class="example-problem">
+        <span>例題</span>
+        ${detail.example.problem}
+      </p>
+
+      <div class="example-lines">
+        ${detail.example.lines.map((line) => {
+          return `<span>${line}</span>`;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  if (tabId === "mistake") {
+    return `
+      <div class="mistake-row wrong">
+        <span class="mistake-mark">×</span>
+        <span class="mistake-text">${detail.mistake.wrong}</span>
+      </div>
+
+      <div class="mistake-row right">
+        <span class="mistake-mark">○</span>
+        <span>${detail.mistake.right}</span>
+      </div>
+
+      <p class="mistake-note">
+        ${detail.mistake.note}
+      </p>
+    `;
+  }
+
+  return `
+    <ol class="tab-steps">
+      ${detail.steps.map((step) => {
+        return `<li>${step}</li>`;
+      }).join("")}
+    </ol>
+  `;
+}
+
+
+function switchLessonTab(tabId) {
+  const unit = getUnit();
+
+  if (!unit) {
+    return;
+  }
+
+  const detail = getLessonDetail(unit.id, appState.lessonPage);
+  const panel = document.getElementById("lessonTabPanel");
+
+  if (!detail || !panel) {
+    return;
+  }
+
+  appState.lessonTab = tabId;
+
+  document.querySelectorAll(".lesson-tab").forEach((button) => {
+    const isActive = button.dataset.tab === tabId;
+
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-selected", String(isActive));
+  });
+
+  panel.innerHTML = createLessonTabContent(detail, tabId);
+
+  panel.classList.remove("tab-animate");
+  void panel.offsetWidth;
+  panel.classList.add("tab-animate");
 }
 
 
@@ -2642,6 +3175,10 @@ document.addEventListener("click", (event) => {
 
     case "next-lesson":
       moveLesson(1);
+      break;
+
+    case "lesson-tab":
+      switchLessonTab(actionButton.dataset.tab);
       break;
 
     case "move-visual":
