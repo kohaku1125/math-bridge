@@ -1310,26 +1310,37 @@ function createFactorizationVisual(page, step) {
   }
 
   if (page === 1) {
+    /*
+     * 和と積から2つの数を探す問題と解答
+     */
+    const middle = `x²${formatSigned(sum).replace(/(\d+)$/, "$1x")}${formatSigned(product)}`;
+
     return `
-      <svg viewBox="0 0 520 280" aria-label="和と積から数を探す図">
+      <svg
+        viewBox="0 0 520 280"
+        aria-label="和と積から数を探す問題と解答の図"
+        role="img"
+      >
+        ${createProblemBand(`${middle}を因数分解しよう。`)}
+
         <circle
-          cx="150" cy="120" r="58"
+          cx="150" cy="138" r="44"
           fill="#eaf8ff"
           stroke="#18a6df"
           stroke-width="4"
         ></circle>
 
         <circle
-          cx="370" cy="120" r="58"
+          cx="370" cy="138" r="44"
           fill="#e7f8f5"
           stroke="#008c84"
           stroke-width="4"
         ></circle>
 
         <text
-          x="150" y="130"
+          x="150" y="148"
           text-anchor="middle"
-          font-size="30"
+          font-size="28"
           font-weight="900"
           fill="#087eaf"
         >
@@ -1337,9 +1348,9 @@ function createFactorizationVisual(page, step) {
         </text>
 
         <text
-          x="370" y="130"
+          x="370" y="148"
           text-anchor="middle"
-          font-size="30"
+          font-size="28"
           font-weight="900"
           fill="#006d68"
         >
@@ -1347,7 +1358,7 @@ function createFactorizationVisual(page, step) {
         </text>
 
         <text
-          x="260" y="84"
+          x="260" y="124"
           text-anchor="middle"
           class="svg-label"
         >
@@ -1355,7 +1366,7 @@ function createFactorizationVisual(page, step) {
         </text>
 
         <text
-          x="260" y="168"
+          x="260" y="164"
           text-anchor="middle"
           class="svg-label"
         >
@@ -1363,69 +1374,179 @@ function createFactorizationVisual(page, step) {
         </text>
 
         <text
-          x="260" y="240"
+          x="260" y="210"
           text-anchor="middle"
-          class="svg-label"
+          class="svg-small"
         >
-          (x ${formatSigned(pair[0])})(x ${formatSigned(pair[1])})
+          足して ${sum}、かけて ${product} になる2つの数を探す
         </text>
+
+        ${createAnswerBand(
+          `${middle}＝(x${formatSigned(pair[0])})(x${formatSigned(pair[1])})`
+        )}
       </svg>
     `;
   }
 
+  /*
+   * 平方の差の問題と解答
+   */
   const value = step + 2;
+  const smallSide = value * 12;
 
   return `
-    <svg viewBox="0 0 520 280" aria-label="平方の差の図">
+    <svg
+      viewBox="0 0 520 280"
+      aria-label="平方の差の問題と解答の図"
+      role="img"
+    >
+      ${createProblemBand(`x²−${value * value}を因数分解しよう。`)}
+
       <rect
-        x="90" y="40"
-        width="220" height="220"
+        x="95" y="66"
+        width="150" height="150"
         fill="#dff4ff"
         stroke="#18a6df"
         stroke-width="4"
       ></rect>
 
       <rect
-        x="205" y="145"
-        width="${55 + step * 12}"
-        height="${55 + step * 12}"
+        x="${245 - smallSide}" y="${216 - smallSide}"
+        width="${smallSide}" height="${smallSide}"
         fill="#fff0f6"
         stroke="#ee4b8b"
         stroke-width="4"
       ></rect>
 
       <text
-        x="145" y="95"
+        x="135" y="112"
         class="svg-label"
       >
-        a²
+        x²
       </text>
 
       <text
-        x="390" y="102"
+        x="${245 - smallSide / 2}"
+        y="${216 - smallSide / 2 + 5}"
         text-anchor="middle"
-        class="svg-label"
+        class="svg-small"
       >
-        a² − ${value}²
+        ${value}²
       </text>
 
       <text
-        x="390" y="155"
+        x="385" y="106"
         text-anchor="middle"
         class="svg-label"
       >
-        ↓
+        x² − ${value}²
       </text>
 
       <text
-        x="390"
-        y="208"
+        x="385" y="142"
         text-anchor="middle"
-        class="svg-label"
+        class="svg-small"
       >
-        (a＋${value})(a−${value})
+        大きい正方形 x² から
       </text>
+
+      <text
+        x="385" y="162"
+        text-anchor="middle"
+        class="svg-small"
+      >
+        小さい正方形 ${value}² を引いた形
+      </text>
+
+      <text
+        x="385" y="196"
+        text-anchor="middle"
+        class="svg-small"
+      >
+        → 和と差の積にする
+      </text>
+
+      ${createAnswerBand(
+        `x²−${value * value}＝(x＋${value})(x−${value})`
+      )}
     </svg>
+  `;
+}
+
+
+/*
+ * 因数分解の図で使う「問題」「解答」欄
+ */
+function createProblemBand(problemText) {
+  return `
+    <rect
+      x="20"
+      y="8"
+      width="480"
+      height="44"
+      rx="12"
+      fill="#fff0f1"
+      stroke="#d84a58"
+      stroke-width="3"
+    ></rect>
+
+    <text
+      x="40"
+      y="35"
+      font-size="15"
+      font-weight="900"
+      fill="#d84a58"
+    >
+      問題
+    </text>
+
+    <text
+      x="275"
+      y="35"
+      text-anchor="middle"
+      font-size="16"
+      font-weight="800"
+      fill="#34434b"
+    >
+      ${problemText}
+    </text>
+  `;
+}
+
+
+function createAnswerBand(answerText) {
+  return `
+    <rect
+      x="20"
+      y="230"
+      width="480"
+      height="42"
+      rx="12"
+      fill="#eaf8ff"
+      stroke="#18a6df"
+      stroke-width="3"
+    ></rect>
+
+    <text
+      x="40"
+      y="257"
+      font-size="15"
+      font-weight="900"
+      fill="#087eaf"
+    >
+      解答
+    </text>
+
+    <text
+      x="290"
+      y="258"
+      text-anchor="middle"
+      font-size="18"
+      font-weight="900"
+      fill="#087eaf"
+    >
+      ${answerText}
+    </text>
   `;
 }
 
