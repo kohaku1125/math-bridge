@@ -937,6 +937,8 @@ function goHome() {
 
 
 function goToUnits() {
+  renderUnits();
+  renderProgressSummary();
   showScreen("unitScreen");
 }
 
@@ -948,11 +950,91 @@ function setStudyHeader(modeLabel, title) {
 
 
 /* ========================================
+   理解度の記録（このブラウザにだけ保存）
+======================================== */
+
+const PROGRESS_KEY = "mathBridgeProgress";
+
+
+function loadProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {};
+  } catch (error) {
+    return {};
+  }
+}
+
+
+function recordScore(unitId, score) {
+  const progress = loadProgress();
+
+  if (progress[unitId] === undefined || score > progress[unitId]) {
+    progress[unitId] = score;
+  }
+
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+  } catch (error) {
+    /* 保存できない環境では何もしない */
+  }
+}
+
+
+function getUnitStatus(unit, progress) {
+  const best = progress[unit.id];
+  const total = unit.questions.length;
+
+  if (best === undefined) {
+    return { id: "none", label: "未学習", best: null, total };
+  }
+
+  if (best === total) {
+    return { id: "ok", label: "理解OK", best, total };
+  }
+
+  return { id: "review", label: "要復習", best, total };
+}
+
+
+function renderProgressSummary() {
+  const box = document.querySelector("#unitScreen .heading-count");
+
+  if (!box) {
+    return;
+  }
+
+  const progress = loadProgress();
+  let correct = 0;
+  let total = 0;
+
+  units.forEach((unit) => {
+    correct += progress[unit.id] || 0;
+    total += unit.questions.length;
+  });
+
+  const rate = Math.round((correct / total) * 100);
+
+  box.classList.add("progress-summary");
+  box.setAttribute("aria-label", `理解度 ${rate}%`);
+  box.innerHTML = `
+    <span class="progress-label">理解度</span>
+    <span class="progress-ring" style="--rate: ${rate}">
+      <span>${rate}%</span>
+    </span>
+  `;
+}
+
+
+/* ========================================
    6単元一覧
 ======================================== */
 
 function renderUnits() {
+  const progress = loadProgress();
+
   unitList.innerHTML = units.map((unit) => {
+    const status = getUnitStatus(unit, progress);
+
     return `
       <article
         class="unit-card"
@@ -966,6 +1048,13 @@ function renderUnits() {
           <h3 class="unit-name">
             ${unit.name}
           </h3>
+
+          <span class="unit-status ${status.id}">
+            ${status.label}
+            ${status.best !== null
+              ? `<span class="unit-score">${status.best}/${status.total}</span>`
+              : ""}
+          </span>
         </div>
 
         <p class="unit-summary">
@@ -2951,6 +3040,8 @@ function renderResult() {
 
   const total = unit.questions.length;
 
+  recordScore(unit.id, correctCount);
+
   const rate = Math.round(
     (correctCount / total) * 100
   );
@@ -3246,4 +3337,5 @@ document.addEventListener("keydown", (event) => {
 ======================================== */
 
 renderUnits();
+renderProgressSummary();
 showScreen("homeScreen");

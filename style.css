@@ -2630,3 +2630,114 @@ button:disabled {
     font-size: clamp(0.54rem, 2.3vw, 0.66rem);
   }
 }
+
+
+/* ==============================
+   理解度（6単元画面）
+============================== */
+
+.heading-count.progress-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  letter-spacing: 0;
+}
+
+.progress-label {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.progress-ring {
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+  place-items: center;
+
+  background: conic-gradient(
+    var(--teal) calc(var(--rate) * 1%),
+    #e5edf1 0
+  );
+  border-radius: 50%;
+}
+
+.progress-ring span {
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--teal-dark);
+  background: var(--white);
+  border-radius: 50%;
+
+  font-size: 0.66rem;
+  font-weight: 900;
+}
+
+.unit-status {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 3px 9px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  border-radius: 999px;
+
+  font-size: 0.64rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.unit-status.ok {
+  color: #176942;
+  background: var(--green-soft);
+}
+
+.unit-status.review {
+  color: var(--orange-dark);
+  background: var(--orange-soft);
+}
+
+.unit-status.none {
+  color: var(--muted);
+  background: #eef3f6;
+}
+
+.unit-score {
+  font-weight: 800;
+  opacity: 0.8;
+}
+
+.unit-card::after {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .progress-label,
+  .unit-score {
+    display: none;
+  }
+
+  .progress-ring {
+    width: 36px;
+    height: 36px;
+  }
+
+  .progress-ring span {
+    width: 28px;
+    height: 28px;
+    font-size: 0.5rem;
+  }
+
+  .unit-status {
+    padding: 2px 6px;
+    font-size: 0.48rem;
+  }
+}
